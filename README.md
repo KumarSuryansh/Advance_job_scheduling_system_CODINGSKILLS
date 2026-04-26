@@ -103,9 +103,6 @@ job-scheduling-advanced/
 ├── backend/
 │   └── JobScheduler.cpp
 │
-├── assets/
-│
-├── screenshots/
 │
 └── README.md
 ```
