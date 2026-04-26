@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Job Scheduling Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Outfit:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-a"></div>
+  <div class="bg-shape bg-shape-b"></div>
+
+  <main class="app-shell">
+    <section class="panel header-panel">
+      <div>
+        <p class="eyebrow">College Demo Ready</p>
+        <h1>Advanced Job Scheduling Visualizer</h1>
+        <p class="subtitle">Greedy Algorithm + Animated Slot Allocation + Chart Analytics</p>
+      </div>
+      <button id="themeToggleBtn" class="btn btn-theme" type="button">Toggle Dark Mode</button>
+    </section>
+
+    <section class="panel control-panel">
+      <h2>Job Input</h2>
+      <div class="input-grid">
+        <label for="jobId">Job ID
+          <input type="text" id="jobId" placeholder="Example: 1 or J1" />
+        </label>
+        <label for="deadline">Deadline
+          <input type="number" id="deadline" min="1" placeholder="Positive integer" />
+        </label>
+        <label for="profit">Profit
+          <input type="number" id="profit" min="0" placeholder="Example: 100" />
+        </label>
+      </div>
+
+      <div class="button-row">
+        <button id="addJobBtn" class="btn btn-primary" type="button">Add Job</button>
+        <button id="loadSampleBtn" class="btn btn-secondary" type="button">Load Sample</button>
+        <button id="runAlgorithmBtn" class="btn btn-success" type="button">Run Algorithm</button>
+        <button id="resetBtn" class="btn btn-warning" type="button">Reset</button>
+      </div>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section class="panel grid-two">
+      <article>
+        <h2>Jobs Table</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job ID</th>
+                <th>Deadline</th>
+                <th>Profit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="jobsTableBody">
+              <tr>
+                <td colspan="4" class="empty-row">No jobs added yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article>
+        <h2>Step-by-Step Explanation</h2>
+        <ol id="stepsList" class="steps-list"></ol>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Timeline Visualization (Gantt Style)</h2>
+      <div id="timeline" class="timeline-track"></div>
+      <p class="hint">Animation flow: select highest profit job -> scan slots right to left -> place if slot is free.</p>
+    </section>
+
+    <section class="panel output-panel">
+      <h2>Algorithm Output</h2>
+      <div class="output-grid">
+        <div class="metric-card">
+          <p class="metric-title">Scheduled Jobs</p>
+          <p id="selectedJobs" class="metric-value">-</p>
+        </div>
+        <div class="metric-card">
+          <p class="metric-title">Total Profit</p>
+          <p id="totalProfit" class="metric-value">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Profit Comparison Chart</h2>
+      <p class="hint">Selected jobs are highlighted; unselected jobs stay muted.</p>
+      <div class="chart-wrap">
+        <canvas id="profitChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

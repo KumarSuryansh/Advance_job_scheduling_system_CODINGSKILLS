@@ -1,0 +1,10 @@
+{
+  "name": "job-scheduling-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend for Job Scheduling System using Greedy Algorithm",
+  "scripts": {
+    "dev": "python3 -m http.server 5500 || python3 -m http.server 5501",
+    "start": "python3 -m http.server 5500 || python3 -m http.server 5501"
+  }
+}
