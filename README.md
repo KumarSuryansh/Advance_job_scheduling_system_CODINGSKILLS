@@ -123,6 +123,29 @@ g++ -std=c++17 JobScheduler.cpp -o job_scheduler
 
 ---
 
+## Screenshots
+
+### 1. Main UI
+
+![Main UI](screenshots/ui.png)
+
+### 2. Step-by-Step Animation in Progress
+
+![Animation Step](screenshots/animation.png)
+
+### 3. Final Output and Profit Chart
+
+![Final Output Chart](screenshots/output.png)
+
+---
+
+## Notes for Evaluation Demo
+
+- Click Load Sample then Run Algorithm to show complete animated flow.
+- Step panel explains each greedy decision in plain language.
+- Timeline and chart update during execution, not only at the end.
+
+
 📊 Sample Input
 ---------------
 
